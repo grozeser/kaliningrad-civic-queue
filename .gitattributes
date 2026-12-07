@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Preserve the exact dataset bytes recorded by the MLflow run.
+server/*.tsv -text whitespace=cr-at-eol
+*.png binary

@@ -1,0 +1,131 @@
+{
+  "run": "http://127.0.0.1:5000/#/experiments/1/runs/2ad1bc8ad27041cf87ca507014234eef",
+  "rules": {
+    "macro_f1": 0.611111111111111,
+    "policy_macro_f1": 0.611111111111111,
+    "manual_share": 0.5555555555555556,
+    "errors": [
+      {
+        "text": "При съезде с кольца машину резко тряхнуло на разломе покрытия.",
+        "actual": "roads",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Возле нового фонаря просела дорога, автобусы объезжают участок.",
+        "actual": "roads",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Сигнальные линии перед переходом почти невозможно различить.",
+        "actual": "roads",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "У ворот бетонная плита поднялась и машины цепляют её днищем.",
+        "actual": "roads",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Путь к детской площадке ночью совсем не видно.",
+        "actual": "lighting",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Над мусорной площадкой перестало работать освещение.",
+        "actual": "lighting",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "В парке вечером половина опор остаётся без света.",
+        "actual": "lighting",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Тележку со сломанной мебелью бросили возле спортивной коробки.",
+        "actual": "waste",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "Контейнер у тёмного фонаря забит до крышки со вчера.",
+        "actual": "waste",
+        "prediction": "manual",
+        "decision": "manual"
+      },
+      {
+        "text": "После выходных вся площадка у фонтана в стаканчиках и упаковках.",
+        "actual": "waste",
+        "prediction": "manual",
+        "decision": "manual"
+      }
+    ]
+  },
+  "tfidf_logreg": {
+    "macro_f1": 0.8311688311688311,
+    "policy_macro_f1": 0.609090909090909,
+    "manual_share": 0.3888888888888889,
+    "errors": [
+      {
+        "text": "При съезде с кольца машину резко тряхнуло на разломе покрытия.",
+        "actual": "roads",
+        "prediction": "roads",
+        "decision": "manual"
+      },
+      {
+        "text": "Возле нового фонаря просела дорога, автобусы объезжают участок.",
+        "actual": "roads",
+        "prediction": "roads",
+        "decision": "manual"
+      },
+      {
+        "text": "Сигнальные линии перед переходом почти невозможно различить.",
+        "actual": "roads",
+        "prediction": "lighting",
+        "decision": "lighting"
+      },
+      {
+        "text": "У ворот бетонная плита поднялась и машины цепляют её днищем.",
+        "actual": "roads",
+        "prediction": "roads",
+        "decision": "manual"
+      },
+      {
+        "text": "Путь к детской площадке ночью совсем не видно.",
+        "actual": "lighting",
+        "prediction": "waste",
+        "decision": "waste"
+      },
+      {
+        "text": "Над мусорной площадкой перестало работать освещение.",
+        "actual": "lighting",
+        "prediction": "waste",
+        "decision": "manual"
+      },
+      {
+        "text": "Тележку со сломанной мебелью бросили возле спортивной коробки.",
+        "actual": "waste",
+        "prediction": "waste",
+        "decision": "manual"
+      },
+      {
+        "text": "Контейнер у тёмного фонаря забит до крышки со вчера.",
+        "actual": "waste",
+        "prediction": "waste",
+        "decision": "manual"
+      },
+      {
+        "text": "После выходных вся площадка у фонтана в стаканчиках и упаковках.",
+        "actual": "waste",
+        "prediction": "waste",
+        "decision": "manual"
+      }
+    ]
+  }
+}

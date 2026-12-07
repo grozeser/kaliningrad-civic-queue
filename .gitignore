@@ -1,0 +1,10 @@
+WORKLOG.md
+web/node_modules/
+web/dist/
+__pycache__/
+.pytest_cache/
+.env
+*.joblib
+*.db
+mlruns/
+mlartifacts/

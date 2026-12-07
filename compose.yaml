@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: civic
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: local-demo-only
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic -d civic"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    image: kaliningrad-queue-app:latest
+    build: .
+    environment:
+      DATABASE_URL: postgresql://civic:local-demo-only@db/civic
+      MLFLOW_TRACKING_URI: sqlite:////data/mlflow.db
+      MODEL_FILE: /data/model.joblib
+      ARTIFACT_ROOT: /data/mlartifacts
+    volumes:
+      - experiments:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18784:8000"
+  tracking:
+    profiles: [ml]
+    image: kaliningrad-queue-app:latest
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--workers", "1", "--backend-store-uri", "sqlite:////data/mlflow.db", "--no-serve-artifacts"]
+    working_dir: /data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - experiments:/data
+    ports:
+      - "127.0.0.1:5000:5000"
+volumes:
+  db:
+  experiments:
